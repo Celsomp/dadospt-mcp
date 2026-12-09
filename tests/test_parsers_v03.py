@@ -46,7 +46,7 @@ async def test_distrito_com_acento(monkeypatch):
 
 
 async def test_incendios(monkeypatch):
-    async def falso(url, params=None):
+    async def falso(url, params=None, headers=None):
         return {"data": [
             {"id": "1", "isFire": True, "district": "Bragança", "concelho": "Alfândega Da Fé",
              "location": "Bragança, Alfândega da Fé, Sambade", "natureza": "Prevenção a Queimadas",
@@ -56,6 +56,7 @@ async def test_incendios(monkeypatch):
         ]}
 
     monkeypatch.setattr(mobilidade, "get_json", falso)
+    mobilidade._cache_fogos = None
     r = await mobilidade.incendios_ativos(distrito="braganca")
     assert r["total"] == 1 and r["ocorrencias"][0]["operacionais"] == 3
     assert (await mobilidade.incendios_ativos(so_incendios=False))["total"] == 2
@@ -104,3 +105,29 @@ async def test_sns_urgencias(monkeypatch):
     monkeypatch.setattr(sns, "get_json", falso)
     r = await sns.urgencias("Coimbra", 1)
     assert r["registos"][0]["total_urgencias"] == 158345 and "localizacao_geografica" not in r["registos"][0]
+
+
+async def test_incendios_limite(monkeypatch):
+    from dadospt_mcp.http import LimitePedidos
+
+    async def falso(url, params=None, headers=None):
+        raise LimitePedidos("429")
+
+    monkeypatch.setattr(mobilidade, "get_json", falso)
+    mobilidade._cache_fogos = None
+    with pytest.raises(LimitePedidos, match="FOGOS_API_KEY"):
+        await mobilidade.incendios_ativos()
+
+
+async def test_incendios_chave(monkeypatch):
+    vistos = {}
+
+    async def falso(url, params=None, headers=None):
+        vistos["headers"] = headers
+        return {"data": []}
+
+    monkeypatch.setattr(mobilidade, "get_json", falso)
+    monkeypatch.setenv("FOGOS_API_KEY", "abc")
+    mobilidade._cache_fogos = None
+    await mobilidade.incendios_ativos()
+    assert vistos["headers"] == {"X-API-Key": "abc"}

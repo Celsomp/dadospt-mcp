@@ -70,7 +70,11 @@ async def test_combustiveis():
 
 async def test_incendios():
     from dadospt_mcp import mobilidade
-    assert "ocorrencias" in await mobilidade.incendios_ativos(so_incendios=False)
+    from dadospt_mcp.http import LimitePedidos
+    try:
+        assert "ocorrencias" in await mobilidade.incendios_ativos(so_incendios=False)
+    except LimitePedidos:
+        pytest.skip("Fogos.pt limitou pedidos anónimos (429); defina FOGOS_API_KEY")
 
 
 async def test_carris_metropolitana():

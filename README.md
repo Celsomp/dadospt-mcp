@@ -24,7 +24,7 @@ Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Por
 | Saúde | `sns_urgencias` · `sns_pesquisar_dados` · `sns_dados` | Portal da Transparência do SNS |
 | Dados abertos | `pesquisar_dados_abertos` | dados.gov.pt |
 
-Nenhuma ferramenta precisa de chave de API.
+Nenhuma ferramenta precisa de chave de API. Opcional: `FOGOS_API_KEY` (chave gratuita do Fogos.pt) aumenta o limite de pedidos dos incêndios.
 
 ### Prompts prontos
 

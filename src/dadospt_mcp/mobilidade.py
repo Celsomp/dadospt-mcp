@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import time
 import unicodedata
 from typing import Any
 
-from .http import ErroFonte, get_json
+from .http import ErroFonte, LimitePedidos, get_json
 
 DGEG = "https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb"
 FOGOS = "https://api.fogos.pt/v2"
@@ -85,9 +86,29 @@ async def combustiveis_mais_baratos(combustivel: str = "gasoleo", distrito: str 
 
 
 # ------------------------------------------------------------- fogos.pt
+_cache_fogos: tuple[float, dict] | None = None
+
+
+async def _ocorrencias_fogos() -> dict:
+    """Cache de 3 minutos: a API pública do Fogos.pt limita pedidos anónimos."""
+    global _cache_fogos
+    if _cache_fogos and time.time() - _cache_fogos[0] < 180:
+        return _cache_fogos[1]
+    chave = os.getenv("FOGOS_API_KEY")
+    try:
+        r = await get_json(f"{FOGOS}/incidents/active", headers={"X-API-Key": chave} if chave else None)
+    except LimitePedidos as e:
+        raise LimitePedidos(
+            "O Fogos.pt limitou os pedidos anónimos. Tente daqui a alguns minutos ou defina a variável "
+            "FOGOS_API_KEY com uma chave pedida em https://api.fogos.pt/api/request-access"
+        ) from e
+    _cache_fogos = (time.time(), r)
+    return r
+
+
 async def incendios_ativos(distrito: str | None = None, concelho: str | None = None,
                            so_incendios: bool = True) -> dict:
-    r = await get_json(f"{FOGOS}/incidents/active")
+    r = await _ocorrencias_fogos()
     ocorrencias = r.get("data", [])
     if so_incendios:
         ocorrencias = [o for o in ocorrencias if o.get("isFire")]
