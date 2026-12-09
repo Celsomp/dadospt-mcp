@@ -6,16 +6,17 @@ Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Por
 
 > Projeto independente e open-source. Sem ligação oficial ao Estado ou às entidades que publicam os dados. Ver [FONTES.md](FONTES.md) para as condições de uso de cada fonte.
 
-## Ferramentas (35) e prompts (5)
+## Ferramentas (44) e prompts (5)
 
 | Área | Ferramenta | Fonte |
 |---|---|---|
 | Validação | `validar_nif` · `validar_iban` · `validar_telefone` | Cálculo local |
 | Calendário | `feriados_nacionais` · `verificar_data` · `somar_dias_uteis` | Cálculo local (Código do Trabalho) |
 | Geografia | `codigo_postal` · `localizar_coordenadas` · `municipio` · `freguesia` | GeoAPI.pt |
-| Tempo | `previsao_tempo` · `avisos_meteorologicos` · `locais_ipma` | IPMA |
+| Tempo e clima | `previsao_tempo` · `avisos_meteorologicos` · `locais_ipma` · `tempo_agora` · `indice_uv` · `estado_mar` · `risco_incendio` · `sismos_recentes` | IPMA |
 | Estatística | `ine_indicador` · `ine_metadados` | INE |
-| Financeiro | `euribor` · `validar_iva_europeu` | BCE · VIES |
+| Financeiro | `euribor` · `cambios` · `inflacao_portugal` · `validar_iva_europeu` | BCE · VIES |
+| Economia | `indicador_economico` (desemprego, PIB, preços da habitação, dívida, salário mínimo, turismo, população) · `eurostat_dados` | Eurostat |
 | Banca em Portugal | `taxas_juro_portugal` · `bportugal_serie` | Banco de Portugal (BPstat) |
 | Parlamento | `parlamento_deputados` · `parlamento_deputado` · `parlamento_iniciativas` · `parlamento_iniciativa` · `parlamento_votacoes` · `parlamento_votacao` · `parlamento_partidos` | Assembleia da República (via api.votoaberto.org) |
 | Combustíveis | `combustiveis_mais_baratos` | DGEG |
@@ -92,6 +93,9 @@ No **Easypanel**: cria uma App a partir do repositório Git, usa o `Dockerfile` 
 - "Onde está o gasóleo mais barato em Almada?"
 - "Há incêndios ativos no distrito de Viseu?"
 - "Quando passa o próximo autocarro em Cacilhas?"
+- "Qual é o risco de incêndio hoje em Mação?"
+- "Quanto vale hoje 1 euro em reais e dólares?"
+- "Como está o mar na Figueira da Foz amanhã?"
 
 ## Desenvolvimento
 

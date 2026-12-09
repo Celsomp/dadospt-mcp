@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dadospt-mcp"
-version = "0.3.0"
+version = "0.4.0"
 description = "Servidor MCP com dados públicos de Portugal (NIF, códigos postais, feriados, IPMA, INE, Euribor, VIES, dados.gov.pt)"
 readme = "README.md"
 license = "MIT"

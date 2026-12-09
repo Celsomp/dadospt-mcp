@@ -88,3 +88,20 @@ async def test_sns():
     from dadospt_mcp import sns
     assert (await sns.urgencias("Coimbra", 1))["registos"]
     assert (await sns.pesquisar("cirurgias", 2))["conjuntos"]
+
+
+async def test_ipma_extra():
+    from dadospt_mcp import ipma_extra
+    assert (await ipma_extra.indice_uv("Lisboa"))["dias"]
+    assert "sismos" in await ipma_extra.sismos("continente")
+    assert (await ipma_extra.estado_mar("Lisboa"))["ondulacao_m"]
+    assert (await ipma_extra.risco_incendio("Almada"))["risco"]
+    assert (await ipma_extra.observacoes("Lisboa"))["leituras"]
+
+
+async def test_economia():
+    from dadospt_mcp import economia
+    assert (await economia.cambios(["USD", "GBP"]))["taxas"]
+    assert (await economia.inflacao(2))["valores"]
+    for nome in economia.INDICADORES_EUROSTAT:
+        assert (await economia.indicador(nome, 2))["valores"], nome

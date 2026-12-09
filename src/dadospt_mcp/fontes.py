@@ -37,24 +37,38 @@ def _encurtar(obj: Any, max_itens: int = 25, profundidade: int = 0) -> Any:
 
 
 # ---------------------------------------------------------------- GeoAPI.pt
+_CAMPOS_PESADOS = {"geojson", "geojsons", "poligono", "censos2011"}
+
+
+def _sem_geometria(obj: Any) -> Any:
+    """Remove polígonos (GeoJSON) e campos pesados que enchem o contexto do modelo."""
+    if isinstance(obj, dict):
+        return {k: _sem_geometria(v) for k, v in obj.items() if k not in _CAMPOS_PESADOS}
+    if isinstance(obj, list):
+        return [_sem_geometria(x) for x in obj]
+    return obj
+
+
+async def _geo(caminho: str) -> Any:
+    return _encurtar(_sem_geometria(await get_json(f"{GEOAPI}/{caminho}")))
+
+
 async def geo_codigo_postal(cp: str) -> Any:
-    return _encurtar(await get_json(f"{GEOAPI}/cp/{cp}"))
+    return await _geo(f"cp/{cp}")
 
 
 async def geo_coordenadas(lat: float, lon: float) -> Any:
-    return _encurtar(await get_json(f"{GEOAPI}/gps/{lat},{lon}"))
+    return await _geo(f"gps/{lat},{lon}")
 
 
 async def geo_municipio(nome: str) -> Any:
-    return _encurtar(await get_json(f"{GEOAPI}/municipio/{quote(nome.lower())}"))
+    return await _geo(f"municipio/{quote(nome.lower())}")
 
 
 async def geo_freguesia(freguesia: str, municipio: str | None = None) -> Any:
     if municipio:
-        url = f"{GEOAPI}/municipio/{quote(municipio.lower())}/freguesia/{quote(freguesia.lower())}"
-    else:
-        url = f"{GEOAPI}/freguesia/{quote(freguesia.lower())}"
-    return _encurtar(await get_json(url))
+        return await _geo(f"municipio/{quote(municipio.lower())}/freguesia/{quote(freguesia.lower())}")
+    return await _geo(f"freguesia/{quote(freguesia.lower())}")
 
 
 # --------------------------------------------------------------------- IPMA

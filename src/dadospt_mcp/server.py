@@ -9,7 +9,7 @@ from datetime import date
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from . import __version__, bportugal, feriados as fer, fontes, mobilidade, parlamento, sns, validacao as val
+from . import __version__, bportugal, economia, feriados as fer, fontes, ipma_extra, mobilidade, parlamento, sns, validacao as val
 
 LEITURA = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 OFFLINE = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
@@ -20,8 +20,9 @@ mcp = MCPServer(
     version=__version__,
     instructions=(
         "Ferramentas com dados públicos de Portugal: validação de NIF, IBAN e telefone; "
-        "feriados e dias úteis; códigos postais, moradas e municípios (GeoAPI.pt); tempo e "
-        "avisos (IPMA); estatísticas (INE); Euribor (BCE); taxas de juro em Portugal (Banco de "
+        "feriados e dias úteis; códigos postais, moradas e municípios (GeoAPI.pt); tempo, avisos, "
+        "UV, sismos, mar e risco de incêndio (IPMA); estatísticas (INE e Eurostat); Euribor, câmbios e "
+        "inflação (BCE); taxas de juro em Portugal (Banco de "
         "Portugal); deputados, iniciativas e votações (Parlamento); combustíveis mais baratos (DGEG); "
         "incêndios ativos (Fogos.pt); autocarros da Carris Metropolitana; dados do SNS; "
         "validação de IVA europeu (VIES); "
@@ -251,6 +252,74 @@ async def parlamento_votacao(votacao_id: str) -> dict:
 async def parlamento_partidos(legislatura: str | None = None) -> dict:
     """Lista os grupos parlamentares de uma legislatura (por omissão, a atual)."""
     return await parlamento.partidos(legislatura)
+
+
+# --------------------------------------------------------- IPMA (extra)
+@mcp.tool(annotations=LEITURA)
+async def indice_uv(local: str) -> dict:
+    """Previsão do índice ultravioleta (UV) e nível de risco para uma capital de distrito ou
+    ilha, até 3 dias. Fonte: IPMA."""
+    return await ipma_extra.indice_uv(local)
+
+
+@mcp.tool(annotations=LEITURA)
+async def sismos_recentes(regiao: str = "continente", magnitude_minima: float = 0.0,
+                          limite: int = 20) -> dict:
+    """Sismos dos últimos 30 dias registados pelo IPMA. Região: continente, madeira ou açores."""
+    return await ipma_extra.sismos(regiao, magnitude_minima, limite)
+
+
+@mcp.tool(annotations=LEITURA)
+async def estado_mar(local: str, dia: int = 0) -> dict:
+    """Previsão do estado do mar (ondulação, período, direção e temperatura da água). Locais:
+    Viana do Castelo, Porto, Figueira da Foz, Lisboa, Sines, Sagres, Faro, Funchal, Porto Santo,
+    Ponta Delgada, Horta, Santa Cruz das Flores. dia: 0 hoje, 1 amanhã, 2 depois de amanhã."""
+    return await ipma_extra.estado_mar(local, dia)
+
+
+@mcp.tool(annotations=LEITURA)
+async def risco_incendio(concelho: str, dia: int = 0) -> dict:
+    """Risco de incêndio rural previsto para um concelho de Portugal continental
+    (Reduzido a Máximo). dia: 0 hoje, 1 amanhã. Fonte: IPMA."""
+    return await ipma_extra.risco_incendio(concelho, dia)
+
+
+@mcp.tool(annotations=LEITURA)
+async def tempo_agora(estacao: str) -> dict:
+    """Observações meteorológicas mais recentes (temperatura, humidade, vento, chuva, pressão)
+    de uma estação do IPMA, pelo nome do local (ex.: 'Lisboa', 'Porto', 'Tavira')."""
+    return await ipma_extra.observacoes(estacao)
+
+
+# --------------------------------------------------------- Economia
+@mcp.tool(annotations=LEITURA)
+async def cambios(moedas: str = "USD,GBP,BRL", dias: int = 1) -> dict:
+    """Taxas de câmbio de referência do euro (BCE). 'moedas' separadas por vírgula, ex.:
+    'USD,GBP,BRL,CHF,AOA'. Devolve quanto vale 1 EUR em cada moeda."""
+    return await economia.cambios(moedas.split(","), dias)
+
+
+@mcp.tool(annotations=LEITURA)
+async def inflacao_portugal(ultimos_meses: int = 12) -> dict:
+    """Inflação homóloga em Portugal (IHPC, %), mensal. Fonte: Eurostat via BCE."""
+    return await economia.inflacao(ultimos_meses)
+
+
+@mcp.tool(annotations=LEITURA)
+async def indicador_economico(indicador: str, ultimos_periodos: int = 8, pais: str = "PT") -> dict:
+    """Indicadores do Eurostat para Portugal (ou outro país da UE, código de 2 letras):
+    desemprego, desemprego_jovens, pib_crescimento, precos_habitacao, divida_publica,
+    salario_minimo, dormidas_turisticas, populacao."""
+    return await economia.indicador(indicador, ultimos_periodos, pais)
+
+
+@mcp.tool(annotations=LEITURA)
+async def eurostat_dados(dataset: str, filtros: str = "", ultimos_periodos: int = 8, pais: str = "PT") -> dict:
+    """Consulta direta a qualquer conjunto do Eurostat (ex.: 'une_rt_m'). 'filtros' no formato
+    'dimensao=valor;dimensao=valor' (ex.: 'sex=T;age=TOTAL;unit=PC_ACT;s_adj=SA'). Todas as
+    dimensões exceto o tempo têm de ficar fixas."""
+    pares = dict(p.split("=", 1) for p in filtros.split(";") if "=" in p)
+    return await economia.eurostat(dataset, pares, ultimos_periodos, pais)
 
 
 # ------------------------------------------------------------ Combustíveis

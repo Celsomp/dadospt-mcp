@@ -2,15 +2,16 @@
 
 Levantamento feito em dezembro de 2026. As condições podem mudar, por isso confirma-as no site de cada fonte antes de usar o servidor comercialmente.
 
-## Incluídas (v0.3)
+## Incluídas (v0.4)
 
 | Fonte | O que dá | Chave de API | Condições de uso | Uso comercial |
 |---|---|---|---|---|
 | **Validações locais** (NIF, IBAN, telefone, feriados) | Cálculo feito no próprio servidor, sem rede | Não | Código próprio (MIT) | ✅ Sim |
 | **GeoAPI.pt** — `json.geoapi.pt` | Códigos postais, moradas por GPS, municípios, freguesias, distritos | Não (há plano Premium com chave) | Descreve os dados como gratuitos, sem termos formais. Os dados vêm da DGT (CAOP), CTT, INE e Copernicus, e os termos dessas fontes também se aplicam. Limites de pedidos não publicados. | ⚠️ Provável, mas confirma com o autor (e considera o plano Premium para produção) |
-| **IPMA** — `api.ipma.pt/open-data` | Previsão a 5 dias, avisos, sismos, UV | Não | Pede um email para webmaster@ipma.pt a descrever o uso. Uso gratuito para fins pessoais ou públicos **desde que não seja com fins lucrativos**. Citar sempre o IPMA. | ❌ Não sem autorização. Pede-a ao IPMA antes de vender a clientes |
+| **IPMA** — `api.ipma.pt/open-data` | Previsão a 5 dias, avisos, observações das estações, UV, estado do mar, risco de incêndio, sismos | Não | Pede um email para webmaster@ipma.pt a descrever o uso. Uso gratuito para fins pessoais ou públicos **desde que não seja com fins lucrativos**. Citar sempre o IPMA. | ❌ Não sem autorização. Pede-a ao IPMA antes de vender a clientes |
 | **INE** — `ine.pt/ine/json_indicador/pindica.jsp` | Indicadores estatísticos (população, censos, economia, habitação…) | Não | Dados públicos. Citar o INE como fonte. | ✅ Com atribuição |
-| **Banco Central Europeu** — `data-api.ecb.europa.eu` | Euribor (1, 3, 6 e 12 meses), médias mensais | Não | Reutilização livre com indicação da fonte (política de reutilização do BCE) | ✅ Com atribuição |
+| **Banco Central Europeu** — `data-api.ecb.europa.eu` | Euribor (1, 3, 6 e 12 meses), câmbios de referência diários, inflação IHPC de Portugal | Não | Reutilização livre com indicação da fonte (política de reutilização do BCE) | ✅ Com atribuição |
+| **Eurostat** — `ec.europa.eu/eurostat/api` | Desemprego, PIB, preços da habitação, dívida pública, salário mínimo, turismo, população; acesso a qualquer conjunto | Não | Reutilização livre com indicação da fonte (política de direitos de autor do Eurostat) | ✅ Com atribuição |
 | **VIES** (Comissão Europeia) | Validação de números de IVA europeus, nome e morada registados | Não | Serviço público gratuito. Uso massivo pode ser limitado; os dados vêm das autoridades fiscais nacionais. | ✅ Para validação pontual |
 | **Banco de Portugal — BPstat** — `bpstat.bportugal.pt/data/v1` | Taxas de juro (TAEG habitação e consumo, empréstimos a empresas, depósitos) e qualquer série do BPstat por ID | Não | Dados estatísticos públicos. Citar o Banco de Portugal. | ✅ Com atribuição |
 | **Parlamento** via `api.votoaberto.org` | Deputados, partidos, iniciativas e votações (legislaturas XIII a XVII) | Não | API **não oficial** e gratuita de Frederico Muñoz, construída sobre os dados abertos oficiais da Assembleia da República. Sem garantias de disponibilidade. | ✅ Dados públicos. Para produção crítica, considera ler os ficheiros oficiais diretamente |
@@ -28,6 +29,7 @@ Levantamento feito em dezembro de 2026. As condições podem mudar, por isso con
 | **Diário da República** (dre.pt) | Pesquisa de legislação | Não há API pública oficial simples. |
 | **SNS — tempos de espera em tempo real** | Tempo de espera atual nas urgências | O site tempos.min-saude.pt usa relatórios Power BI embebidos, sem API pública. Na v0.3 só há atendimentos mensais. |
 | **MOBI.E** | Postos de carregamento elétrico | Sem API pública aberta (só OCPI para operadores). Existe um conjunto da CML só para Lisboa. |
+| **Qualidade do ar (APA — QualAr)** | Índices de qualidade do ar por estação | Sem API pública documentada; o portal QualAr só tem consulta e descargas manuais. |
 | **Registo Comercial / certidão permanente** | Dados de empresas | Pago, sem API pública aberta. Não incluir. |
 
 ## Regras gerais
