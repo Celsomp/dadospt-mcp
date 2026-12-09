@@ -6,7 +6,7 @@ Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Por
 
 > Projeto independente e open-source. Sem ligação oficial ao Estado ou às entidades que publicam os dados. Ver [FONTES.md](FONTES.md) para as condições de uso de cada fonte.
 
-## Ferramentas (27) e prompts (5)
+## Ferramentas (35) e prompts (5)
 
 | Área | Ferramenta | Fonte |
 |---|---|---|
@@ -18,6 +18,10 @@ Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Por
 | Financeiro | `euribor` · `validar_iva_europeu` | BCE · VIES |
 | Banca em Portugal | `taxas_juro_portugal` · `bportugal_serie` | Banco de Portugal (BPstat) |
 | Parlamento | `parlamento_deputados` · `parlamento_deputado` · `parlamento_iniciativas` · `parlamento_iniciativa` · `parlamento_votacoes` · `parlamento_votacao` · `parlamento_partidos` | Assembleia da República (via api.votoaberto.org) |
+| Combustíveis | `combustiveis_mais_baratos` | DGEG |
+| Incêndios | `incendios_ativos` | Fogos.pt (dados da ANEPC) |
+| Transportes | `transportes_paragens` · `transportes_proximas_partidas` · `transportes_alertas` | Carris Metropolitana |
+| Saúde | `sns_urgencias` · `sns_pesquisar_dados` · `sns_dados` | Portal da Transparência do SNS |
 | Dados abertos | `pesquisar_dados_abertos` | dados.gov.pt |
 
 Nenhuma ferramenta precisa de chave de API.
@@ -85,6 +89,9 @@ No **Easypanel**: cria uma App a partir do repositório Git, usa o `Dockerfile` 
 - "Confirma no VIES o IVA PT500697256."
 - "Qual é a TAEG média do crédito habitação em Portugal?"
 - "Como votaram os partidos as últimas iniciativas sobre habitação?"
+- "Onde está o gasóleo mais barato em Almada?"
+- "Há incêndios ativos no distrito de Viseu?"
+- "Quando passa o próximo autocarro em Cacilhas?"
 
 ## Desenvolvimento
 

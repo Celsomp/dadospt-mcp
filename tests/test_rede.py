@@ -60,3 +60,27 @@ async def test_parlamento_votacoes():
     from dadospt_mcp import parlamento
     r = await parlamento.votacoes(limite=2)
     assert r["resultados"]
+
+
+async def test_combustiveis():
+    from dadospt_mcp import mobilidade
+    r = await mobilidade.combustiveis_mais_baratos("gasoleo", distrito="Lisboa", limite=3)
+    assert r["postos"]
+
+
+async def test_incendios():
+    from dadospt_mcp import mobilidade
+    assert "ocorrencias" in await mobilidade.incendios_ativos(so_incendios=False)
+
+
+async def test_carris_metropolitana():
+    from dadospt_mcp import mobilidade
+    p = await mobilidade.paragens("cacilhas", 1)
+    assert p["paragens"]
+    assert "partidas" in await mobilidade.proximas_partidas(p["paragens"][0]["id"], 3)
+
+
+async def test_sns():
+    from dadospt_mcp import sns
+    assert (await sns.urgencias("Coimbra", 1))["registos"]
+    assert (await sns.pesquisar("cirurgias", 2))["conjuntos"]

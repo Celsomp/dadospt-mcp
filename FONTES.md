@@ -2,7 +2,7 @@
 
 Levantamento feito em dezembro de 2026. As condições podem mudar, por isso confirma-as no site de cada fonte antes de usar o servidor comercialmente.
 
-## Incluídas (v0.2)
+## Incluídas (v0.3)
 
 | Fonte | O que dá | Chave de API | Condições de uso | Uso comercial |
 |---|---|---|---|---|
@@ -14,6 +14,10 @@ Levantamento feito em dezembro de 2026. As condições podem mudar, por isso con
 | **VIES** (Comissão Europeia) | Validação de números de IVA europeus, nome e morada registados | Não | Serviço público gratuito. Uso massivo pode ser limitado; os dados vêm das autoridades fiscais nacionais. | ✅ Para validação pontual |
 | **Banco de Portugal — BPstat** — `bpstat.bportugal.pt/data/v1` | Taxas de juro (TAEG habitação e consumo, empréstimos a empresas, depósitos) e qualquer série do BPstat por ID | Não | Dados estatísticos públicos. Citar o Banco de Portugal. | ✅ Com atribuição |
 | **Parlamento** via `api.votoaberto.org` | Deputados, partidos, iniciativas e votações (legislaturas XIII a XVII) | Não | API **não oficial** e gratuita de Frederico Muñoz, construída sobre os dados abertos oficiais da Assembleia da República. Sem garantias de disponibilidade. | ✅ Dados públicos. Para produção crítica, considera ler os ficheiros oficiais diretamente |
+| **DGEG — Preços dos Combustíveis Online** — `precoscombustiveis.dgeg.gov.pt/api` | Postos mais baratos por combustível, distrito, município e marca (Portugal continental) | Não | Sem termos publicados no portal. Há fontes que indicam reutilização livre com atribuição e reprodução fiel; outras indicam uso só não comercial. Contacto: precoscombustiveis@dgeg.gov.pt | ⚠️ Confirma com a DGEG antes de uso comercial |
+| **Fogos.pt** — `api.fogos.pt/v2` | Incêndios e ocorrências ativas, com meios no terreno | Não | Projeto comunitário que agrega dados públicos da ANEPC. Citar Fogos.pt e ANEPC. | ⚠️ Projeto comunitário: pede autorização para uso comercial |
+| **Carris Metropolitana** — `api.carrismetropolitana.pt/v2` | Paragens, próximas partidas em tempo real e alertas (AML, 15 municípios) | Não | API aberta e open-source da própria operadora | ✅ Com atribuição |
+| **Portal da Transparência do SNS** — `transparencia.sns.gov.pt/api` | Urgências (atendimentos mensais), consultas, cirurgias, medicamentos e outros conjuntos | Não | Dados abertos do Ministério da Saúde/SPMS. Citar a fonte. | ✅ Com atribuição |
 | **dados.gov.pt** — `dados.gov.pt/api/1` | Pesquisa no catálogo de dados abertos do Estado | Não para leitura (só para escrita) | Cada conjunto de dados tem a sua própria licença (devolvida pela ferramenta) | ✅ Depende da licença de cada conjunto |
 
 ## Para versões futuras
@@ -22,9 +26,8 @@ Levantamento feito em dezembro de 2026. As condições podem mudar, por isso con
 |---|---|---|
 | **Portal BASE** (contratos públicos) | Contratos e ajustes diretos por entidade, setor ou CPV | Adiado na v0.2: a antiga API (Swagger) foi desativada e a pesquisa interna do site não devolvia resultados em dezembro de 2026. Alternativa: os ficheiros OCDS no dados.gov.pt. |
 | **Diário da República** (dre.pt) | Pesquisa de legislação | Não há API pública oficial simples. |
-| **DGEG** | Preços de combustíveis por posto | Dados **só para uso não comercial**. |
-| **SNS** | Tempos de espera nas urgências | Portal de transparência do SNS (dados abertos). |
-| **MOBI.E** | Postos de carregamento elétrico | Dados abertos de mobilidade elétrica. |
+| **SNS — tempos de espera em tempo real** | Tempo de espera atual nas urgências | O site tempos.min-saude.pt usa relatórios Power BI embebidos, sem API pública. Na v0.3 só há atendimentos mensais. |
+| **MOBI.E** | Postos de carregamento elétrico | Sem API pública aberta (só OCPI para operadores). Existe um conjunto da CML só para Lisboa. |
 | **Registo Comercial / certidão permanente** | Dados de empresas | Pago, sem API pública aberta. Não incluir. |
 
 ## Regras gerais

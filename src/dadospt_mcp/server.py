@@ -9,7 +9,7 @@ from datetime import date
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from . import __version__, bportugal, feriados as fer, fontes, parlamento, validacao as val
+from . import __version__, bportugal, feriados as fer, fontes, mobilidade, parlamento, sns, validacao as val
 
 LEITURA = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 OFFLINE = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
@@ -22,7 +22,9 @@ mcp = MCPServer(
         "Ferramentas com dados públicos de Portugal: validação de NIF, IBAN e telefone; "
         "feriados e dias úteis; códigos postais, moradas e municípios (GeoAPI.pt); tempo e "
         "avisos (IPMA); estatísticas (INE); Euribor (BCE); taxas de juro em Portugal (Banco de "
-        "Portugal); deputados, iniciativas e votações (Parlamento); validação de IVA europeu (VIES); "
+        "Portugal); deputados, iniciativas e votações (Parlamento); combustíveis mais baratos (DGEG); "
+        "incêndios ativos (Fogos.pt); autocarros da Carris Metropolitana; dados do SNS; "
+        "validação de IVA europeu (VIES); "
         "e pesquisa no dados.gov.pt. Responde sempre em português de Portugal e cita a fonte."
     ),
 )
@@ -249,6 +251,72 @@ async def parlamento_votacao(votacao_id: str) -> dict:
 async def parlamento_partidos(legislatura: str | None = None) -> dict:
     """Lista os grupos parlamentares de uma legislatura (por omissão, a atual)."""
     return await parlamento.partidos(legislatura)
+
+
+# ------------------------------------------------------------ Combustíveis
+@mcp.tool(annotations=LEITURA)
+async def combustiveis_mais_baratos(combustivel: str = "gasoleo", distrito: str | None = None,
+                                   municipio: str | None = None, marca: str | None = None,
+                                   limite: int = 10) -> dict:
+    """Postos de combustível mais baratos em Portugal continental, com preço, morada e data da
+    última atualização (DGEG). Combustíveis: gasoleo, gasoleo especial, gasolina 95,
+    gasolina 98, gpl, biodiesel. Filtre por distrito, município (com distrito) e marca."""
+    return await mobilidade.combustiveis_mais_baratos(combustivel, distrito, municipio, marca, limite)
+
+
+# ---------------------------------------------------------------- Incêndios
+@mcp.tool(annotations=LEITURA)
+async def incendios_ativos(distrito: str | None = None, concelho: str | None = None,
+                           so_incendios: bool = True) -> dict:
+    """Incêndios e ocorrências de proteção civil ativos agora, com meios no terreno.
+    Filtre por distrito ou concelho. Fonte: Fogos.pt (dados da ANEPC)."""
+    return await mobilidade.incendios_ativos(distrito, concelho, so_incendios)
+
+
+# ------------------------------------------------------------- Transportes
+@mcp.tool(annotations=LEITURA)
+async def transportes_paragens(nome: str, limite: int = 15) -> dict:
+    """Procura paragens da Carris Metropolitana (autocarros da Área Metropolitana de Lisboa,
+    fora do concelho de Lisboa) pelo nome da rua ou local. Devolve o ID da paragem e as linhas."""
+    return await mobilidade.paragens(nome, limite)
+
+
+@mcp.tool(annotations=LEITURA)
+async def transportes_proximas_partidas(paragem_id: str, limite: int = 10) -> dict:
+    """Próximos autocarros numa paragem da Carris Metropolitana, em tempo real quando disponível
+    (ID obtido em transportes_paragens)."""
+    return await mobilidade.proximas_partidas(paragem_id, limite)
+
+
+@mcp.tool(annotations=LEITURA)
+async def transportes_alertas(linha: str | None = None) -> dict:
+    """Alertas de serviço da Carris Metropolitana (alterações de horário, desvios, perturbações).
+    Opcionalmente filtra por número de linha (ex.: '3011')."""
+    return await mobilidade.alertas_transportes(linha)
+
+
+# ------------------------------------------------------------------- SNS
+@mcp.tool(annotations=LEITURA)
+async def sns_urgencias(instituicao: str | None = None, meses: int = 3) -> dict:
+    """Atendimentos mensais nas urgências hospitalares do SNS (geral, pediátrica, obstétrica,
+    psiquiátrica). Sem instituição, devolve todos os hospitais no último mês disponível."""
+    return await sns.urgencias(instituicao, meses)
+
+
+@mcp.tool(annotations=LEITURA)
+async def sns_pesquisar_dados(termo: str, limite: int = 15) -> dict:
+    """Pesquisa conjuntos de dados no Portal da Transparência do SNS (consultas, cirurgias,
+    medicamentos, profissionais, listas de espera…). Devolve o ID e os campos de cada um."""
+    return await sns.pesquisar(termo, limite)
+
+
+@mcp.tool(annotations=LEITURA)
+async def sns_dados(conjunto: str, filtro: str | None = None, ordenar: str | None = None,
+                    limite: int = 20) -> dict:
+    """Lê registos de um conjunto do Portal da Transparência do SNS (ID de sns_pesquisar_dados).
+    'filtro' usa ODSQL (ex.: 'tempo >= "2026-01"' ou 'search(instituicao, "Coimbra")');
+    'ordenar' ex.: 'tempo desc'."""
+    return await sns.registos(conjunto, filtro, ordenar, limite)
 
 
 # ---------------------------------------------------------------- Prompts
