@@ -42,3 +42,21 @@ async def test_vies():
 
 async def test_dados_gov():
     assert isinstance(await fontes.dados_gov_pesquisar("ambiente", 3), list)
+
+
+async def test_bportugal_taeg_habitacao():
+    from dadospt_mcp import bportugal
+    r = await bportugal.serie(12533714, 3)
+    assert r["valores"]
+
+
+async def test_parlamento_deputados():
+    from dadospt_mcp import parlamento
+    r = await parlamento.deputados(limite=2)
+    assert r["resultados"]
+
+
+async def test_parlamento_votacoes():
+    from dadospt_mcp import parlamento
+    r = await parlamento.votacoes(limite=2)
+    assert r["resultados"]

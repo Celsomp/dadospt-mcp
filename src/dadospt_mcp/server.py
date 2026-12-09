@@ -9,7 +9,7 @@ from datetime import date
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from . import __version__, feriados as fer, fontes, validacao as val
+from . import __version__, bportugal, feriados as fer, fontes, parlamento, validacao as val
 
 LEITURA = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 OFFLINE = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
@@ -21,7 +21,8 @@ mcp = MCPServer(
     instructions=(
         "Ferramentas com dados públicos de Portugal: validação de NIF, IBAN e telefone; "
         "feriados e dias úteis; códigos postais, moradas e municípios (GeoAPI.pt); tempo e "
-        "avisos (IPMA); estatísticas (INE); Euribor (BCE); validação de IVA europeu (VIES); "
+        "avisos (IPMA); estatísticas (INE); Euribor (BCE); taxas de juro em Portugal (Banco de "
+        "Portugal); deputados, iniciativas e votações (Parlamento); validação de IVA europeu (VIES); "
         "e pesquisa no dados.gov.pt. Responde sempre em português de Portugal e cita a fonte."
     ),
 )
@@ -173,6 +174,138 @@ async def validar_iva_europeu(numero: str, pais: str = "PT") -> dict:
 async def pesquisar_dados_abertos(termo: str, limite: int = 10) -> list[dict]:
     """Pesquisa conjuntos de dados no portal de dados abertos do Estado (dados.gov.pt)."""
     return await fontes.dados_gov_pesquisar(termo, limite)
+
+
+# ---------------------------------------------------- Banco de Portugal
+@mcp.tool(annotations=LEITURA)
+async def taxas_juro_portugal(indicador: str = "taeg_habitacao", ultimos_meses: int = 12) -> dict:
+    """Taxas de juro praticadas pelos bancos em Portugal (Banco de Portugal). Indicadores:
+    taeg_habitacao, taeg_consumo, taxa_stock_habitacao_mais_5_anos,
+    taxa_novos_emprestimos_empresas, taxa_depositos_prazo_particulares."""
+    if indicador not in bportugal.SERIES_UTEIS:
+        return {"erro": "Indicador desconhecido.", "disponiveis": {k: v[1] for k, v in bportugal.SERIES_UTEIS.items()}}
+    serie_id, nome = bportugal.SERIES_UTEIS[indicador]
+    r = await bportugal.serie(serie_id, ultimos_meses)
+    return {"indicador": indicador, "descricao_curta": nome, **r}
+
+
+@mcp.tool(annotations=LEITURA)
+async def bportugal_serie(serie_id: int, ultimas_observacoes: int = 12) -> dict:
+    """Obtém qualquer série estatística do Banco de Portugal (BPstat) pelo ID numérico,
+    visível no URL da série em bpstat.bportugal.pt (ex.: 12533714)."""
+    return await bportugal.serie(serie_id, ultimas_observacoes)
+
+
+# ------------------------------------------------------------ Parlamento
+@mcp.tool(annotations=LEITURA)
+async def parlamento_deputados(nome: str | None = None, partido: str | None = None,
+                               circulo: str | None = None, legislatura: str | None = None,
+                               limite: int = 20) -> dict:
+    """Pesquisa deputados da Assembleia da República por nome, partido (ex.: PS, PSD, CH, IL),
+    círculo eleitoral (ex.: Lisboa) ou legislatura (ex.: L17). Por omissão, a atual."""
+    return await parlamento.deputados(nome, partido, circulo, legislatura, limite)
+
+
+@mcp.tool(annotations=LEITURA)
+async def parlamento_deputado(deputado_id: int, legislatura: str | None = None) -> dict:
+    """Ficha de um deputado (nome completo, círculo, partido, histórico) pelo ID devolvido em
+    parlamento_deputados."""
+    return await parlamento.deputado(deputado_id, legislatura)
+
+
+@mcp.tool(annotations=LEITURA)
+async def parlamento_iniciativas(texto: str | None = None, partido: str | None = None,
+                                 legislatura: str | None = None, desde: str | None = None,
+                                 ate: str | None = None, limite: int = 20) -> dict:
+    """Pesquisa iniciativas legislativas (projetos de lei, propostas, resoluções) por tema,
+    partido autor, legislatura ou datas (AAAA-MM-DD)."""
+    return await parlamento.iniciativas(texto, partido, legislatura, desde, ate, limite)
+
+
+@mcp.tool(annotations=LEITURA)
+async def parlamento_iniciativa(iniciativa_id: str) -> dict:
+    """Detalhe de uma iniciativa legislativa: autores, tipo, datas e link para o texto."""
+    return await parlamento.iniciativa(iniciativa_id)
+
+
+@mcp.tool(annotations=LEITURA)
+async def parlamento_votacoes(texto: str | None = None, resultado: str | None = None,
+                              legislatura: str | None = None, desde: str | None = None,
+                              ate: str | None = None, partido_favor: str | None = None,
+                              partido_contra: str | None = None, limite: int = 20) -> dict:
+    """Pesquisa votações de iniciativas: por tema, resultado (Aprovado/Rejeitado), datas ou
+    pelo sentido de voto de um partido (ex.: partido_contra='PSD')."""
+    return await parlamento.votacoes(texto, resultado, legislatura, desde, ate,
+                                     partido_favor, partido_contra, limite)
+
+
+@mcp.tool(annotations=LEITURA)
+async def parlamento_votacao(votacao_id: str) -> dict:
+    """Resultado de uma votação com o sentido de voto de cada partido (a favor, contra, abstenção)."""
+    return await parlamento.votacao(votacao_id)
+
+
+@mcp.tool(annotations=LEITURA)
+async def parlamento_partidos(legislatura: str | None = None) -> dict:
+    """Lista os grupos parlamentares de uma legislatura (por omissão, a atual)."""
+    return await parlamento.partidos(legislatura)
+
+
+# ---------------------------------------------------------------- Prompts
+@mcp.prompt(title="Qualificar lead")
+def qualificar_lead(nome: str, telefone: str, codigo_postal: str = "", nif: str = "") -> str:
+    """Valida os dados de contacto de um lead português e resume o que se sabe sobre ele."""
+    return (
+        f"Qualifica este lead: nome '{nome}', telefone '{telefone}'"
+        + (f", código postal '{codigo_postal}'" if codigo_postal else "")
+        + (f", NIF '{nif}'" if nif else "")
+        + ". Usa validar_telefone (diz se tem WhatsApp), codigo_postal (concelho e distrito) e, "
+        "se houver NIF, validar_nif e validar_iva_europeu. Termina com uma tabela: campo, válido "
+        "sim/não, observação, e uma recomendação de próximo passo para o comercial."
+    )
+
+
+@mcp.prompt(title="Ficha de município")
+def ficha_municipio(municipio: str) -> str:
+    """Resumo de um concelho: dados gerais, tempo e avisos do distrito."""
+    return (
+        f"Faz uma ficha do município de {municipio}: usa a ferramenta municipio (população, "
+        "freguesias, contactos da câmara) e previsao_tempo / avisos_meteorologicos para a capital "
+        "de distrito correspondente. Apresenta em secções curtas e cita as fontes."
+    )
+
+
+@mcp.prompt(title="Prazo de entrega")
+def prazo_entrega(dias_uteis: int, data_inicio: str = "") -> str:
+    """Calcula uma data de entrega em dias úteis, saltando fins de semana e feriados."""
+    inicio = data_inicio or "hoje"
+    return (
+        f"Calcula a data de entrega a {dias_uteis} dias úteis a partir de {inicio} com "
+        "somar_dias_uteis. Indica os feriados nacionais que ficaram pelo caminho (feriados_nacionais) "
+        "e lembra que feriados municipais podem atrasar a entrega."
+    )
+
+
+@mcp.prompt(title="Simulação de crédito habitação")
+def simulacao_credito(montante: float, anos: int, spread: float = 1.0) -> str:
+    """Prepara uma simulação de prestação de crédito habitação com a Euribor atual."""
+    return (
+        f"Simula um crédito habitação de {montante:.0f} € a {anos} anos com spread de {spread}%. "
+        "Obtém a Euribor a 6 e 12 meses (euribor) e a TAEG média de novos contratos em Portugal "
+        "(taxas_juro_portugal, indicador taeg_habitacao). Calcula a prestação mensal pelo método "
+        "francês para cada Euribor e compara com a TAEG média. Avisa que é uma estimativa."
+    )
+
+
+@mcp.prompt(title="Atividade parlamentar sobre um tema")
+def tema_parlamento(tema: str) -> str:
+    """Resume o que o Parlamento tem feito sobre um tema: iniciativas e votações recentes."""
+    return (
+        f"Pesquisa no Parlamento as iniciativas e votações sobre '{tema}' "
+        "(parlamento_iniciativas e parlamento_votacoes). Resume as 5 mais recentes, quem as "
+        "propôs, o resultado e como votou cada partido (parlamento_votacao). Mantém um tom neutro "
+        "e factual, sem opinião sobre partidos."
+    )
 
 
 def main() -> None:

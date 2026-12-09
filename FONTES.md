@@ -2,7 +2,7 @@
 
 Levantamento feito em dezembro de 2026. As condições podem mudar, por isso confirma-as no site de cada fonte antes de usar o servidor comercialmente.
 
-## Incluídas na v0.1
+## Incluídas (v0.2)
 
 | Fonte | O que dá | Chave de API | Condições de uso | Uso comercial |
 |---|---|---|---|---|
@@ -12,15 +12,15 @@ Levantamento feito em dezembro de 2026. As condições podem mudar, por isso con
 | **INE** — `ine.pt/ine/json_indicador/pindica.jsp` | Indicadores estatísticos (população, censos, economia, habitação…) | Não | Dados públicos. Citar o INE como fonte. | ✅ Com atribuição |
 | **Banco Central Europeu** — `data-api.ecb.europa.eu` | Euribor (1, 3, 6 e 12 meses), médias mensais | Não | Reutilização livre com indicação da fonte (política de reutilização do BCE) | ✅ Com atribuição |
 | **VIES** (Comissão Europeia) | Validação de números de IVA europeus, nome e morada registados | Não | Serviço público gratuito. Uso massivo pode ser limitado; os dados vêm das autoridades fiscais nacionais. | ✅ Para validação pontual |
+| **Banco de Portugal — BPstat** — `bpstat.bportugal.pt/data/v1` | Taxas de juro (TAEG habitação e consumo, empréstimos a empresas, depósitos) e qualquer série do BPstat por ID | Não | Dados estatísticos públicos. Citar o Banco de Portugal. | ✅ Com atribuição |
+| **Parlamento** via `api.votoaberto.org` | Deputados, partidos, iniciativas e votações (legislaturas XIII a XVII) | Não | API **não oficial** e gratuita de Frederico Muñoz, construída sobre os dados abertos oficiais da Assembleia da República. Sem garantias de disponibilidade. | ✅ Dados públicos. Para produção crítica, considera ler os ficheiros oficiais diretamente |
 | **dados.gov.pt** — `dados.gov.pt/api/1` | Pesquisa no catálogo de dados abertos do Estado | Não para leitura (só para escrita) | Cada conjunto de dados tem a sua própria licença (devolvida pela ferramenta) | ✅ Depende da licença de cada conjunto |
 
 ## Para versões futuras
 
 | Fonte | Interesse | Notas |
 |---|---|---|
-| **Banco de Portugal — BPstat** (`bpstat.bportugal.pt/data/v1`) | Taxas de juro de crédito habitação em Portugal, inflação, câmbios | API aberta em JSON-stat. Precisa de mapear domínios, datasets e séries. |
-| **Parlamento** (dados abertos em JSON) | Deputados, iniciativas, votações | Ficheiros grandes por legislatura. Há uma API não oficial já organizada: api.votoaberto.org |
-| **Portal BASE** (contratos públicos) | Contratos e ajustes diretos por entidade, setor ou CPV | Útil para B2B. Verificar se há API estável ou só exportações. |
+| **Portal BASE** (contratos públicos) | Contratos e ajustes diretos por entidade, setor ou CPV | Adiado na v0.2: a antiga API (Swagger) foi desativada e a pesquisa interna do site não devolvia resultados em dezembro de 2026. Alternativa: os ficheiros OCDS no dados.gov.pt. |
 | **Diário da República** (dre.pt) | Pesquisa de legislação | Não há API pública oficial simples. |
 | **DGEG** | Preços de combustíveis por posto | Dados **só para uso não comercial**. |
 | **SNS** | Tempos de espera nas urgências | Portal de transparência do SNS (dados abertos). |

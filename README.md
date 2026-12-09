@@ -6,7 +6,7 @@ Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Por
 
 > Projeto independente e open-source. Sem ligação oficial ao Estado ou às entidades que publicam os dados. Ver [FONTES.md](FONTES.md) para as condições de uso de cada fonte.
 
-## Ferramentas (18)
+## Ferramentas (27) e prompts (5)
 
 | Área | Ferramenta | Fonte |
 |---|---|---|
@@ -16,9 +16,21 @@ Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Por
 | Tempo | `previsao_tempo` · `avisos_meteorologicos` · `locais_ipma` | IPMA |
 | Estatística | `ine_indicador` · `ine_metadados` | INE |
 | Financeiro | `euribor` · `validar_iva_europeu` | BCE · VIES |
+| Banca em Portugal | `taxas_juro_portugal` · `bportugal_serie` | Banco de Portugal (BPstat) |
+| Parlamento | `parlamento_deputados` · `parlamento_deputado` · `parlamento_iniciativas` · `parlamento_iniciativa` · `parlamento_votacoes` · `parlamento_votacao` · `parlamento_partidos` | Assembleia da República (via api.votoaberto.org) |
 | Dados abertos | `pesquisar_dados_abertos` | dados.gov.pt |
 
 Nenhuma ferramenta precisa de chave de API.
+
+### Prompts prontos
+
+| Prompt | O que faz |
+|---|---|
+| `qualificar_lead` | Valida telefone (com WhatsApp?), código postal e NIF de um lead e sugere o próximo passo |
+| `ficha_municipio` | Resumo de um concelho com dados gerais, tempo e avisos |
+| `prazo_entrega` | Data de entrega em dias úteis, com os feriados pelo caminho |
+| `simulacao_credito` | Prestação de crédito habitação com Euribor atual e TAEG média em Portugal |
+| `tema_parlamento` | Iniciativas e votações recentes sobre um tema, com o voto de cada partido |
 
 ## Instalar
 
@@ -71,6 +83,8 @@ No **Easypanel**: cria uma App a partir do repositório Git, usa o `Dockerfile` 
 - "Qual foi a Euribor a 12 meses nos últimos 6 meses?"
 - "Vai chover em Aveiro este fim de semana? Há avisos?"
 - "Confirma no VIES o IVA PT500697256."
+- "Qual é a TAEG média do crédito habitação em Portugal?"
+- "Como votaram os partidos as últimas iniciativas sobre habitação?"
 
 ## Desenvolvimento
 
