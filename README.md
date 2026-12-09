@@ -24,16 +24,16 @@ Nenhuma ferramenta precisa de chave de API.
 
 ```bash
 # com uv (recomendado)
-uvx --from git+https://github.com/<o-teu-utilizador>/dadospt-mcp dadospt-mcp
+uvx --from git+https://github.com/Celsomp/dadospt-mcp dadospt-mcp
 
 # ou com pip
-pip install git+https://github.com/<o-teu-utilizador>/dadospt-mcp
+pip install git+https://github.com/Celsomp/dadospt-mcp
 ```
 
 ### Claude Code
 
 ```bash
-claude mcp add dadospt -- uvx --from git+https://github.com/<o-teu-utilizador>/dadospt-mcp dadospt-mcp
+claude mcp add dadospt -- uvx --from git+https://github.com/Celsomp/dadospt-mcp dadospt-mcp
 ```
 
 ### Claude Desktop / Cursor
@@ -43,7 +43,7 @@ claude mcp add dadospt -- uvx --from git+https://github.com/<o-teu-utilizador>/d
   "mcpServers": {
     "dadospt": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/<o-teu-utilizador>/dadospt-mcp", "dadospt-mcp"]
+      "args": ["--from", "git+https://github.com/Celsomp/dadospt-mcp", "dadospt-mcp"]
     }
   }
 }
