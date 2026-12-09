@@ -1,6 +1,12 @@
 # dadospt-mcp 🇵🇹
 
+[![testes](https://github.com/Celsomp/dadospt-mcp/actions/workflows/testes.yml/badge.svg)](https://github.com/Celsomp/dadospt-mcp/actions/workflows/testes.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+
 **Servidor MCP com dados públicos de Portugal para agentes de IA.**
+
+> ⚠️ **Uso comercial:** o código é livre (MIT), mas cada fonte tem as suas condições. O **IPMA** (tempo, UV, mar, sismos, risco de incêndio) e o **Fogos.pt** (incêndios) só autorizam uso **sem fins lucrativos**, e as condições da **DGEG** (combustíveis) não são claras. Antes de usar estas ferramentas num produto pago, pede autorização às entidades. Detalhes em [FONTES.md](FONTES.md).
 
 Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Portugal: valida NIF e IBAN, confirma códigos postais, calcula prazos com feriados, consulta o tempo, a Euribor e as estatísticas do INE.
 
@@ -97,6 +103,10 @@ No **Easypanel**: cria uma App a partir do repositório Git, usa o `Dockerfile` 
 - "Quanto vale hoje 1 euro em reais e dólares?"
 - "Como está o mar na Figueira da Foz amanhã?"
 
+## Novidades
+
+Ver [CHANGELOG.md](CHANGELOG.md).
+
 ## Desenvolvimento
 
 ```bash
@@ -111,3 +121,17 @@ dadospt-mcp --http  # servir por HTTP na porta 8000
 Código: MIT © Celso Pereira. Os dados pertencem às respetivas fontes e seguem as licenças delas (ver [FONTES.md](FONTES.md)).
 
 Inspirado no [mcp-brasil](https://github.com/Mcp-Brasil/mcp-brasil).
+
+---
+
+## English summary
+
+**dadospt-mcp** is a [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI assistants (Claude, Cursor, VS Code, custom agents) access to Portuguese public data, with no API keys required.
+
+**44 tools** covering: Portuguese tax ID (NIF), IBAN and phone validation; national holidays and business-day calculations; postal codes, addresses and municipalities (GeoAPI.pt); weather, warnings, UV, sea state, wildfire risk and earthquakes (IPMA); statistics (INE, Eurostat); Euribor, exchange rates and inflation (ECB); bank interest rates (Banco de Portugal); EU VAT validation (VIES); Parliament members, bills and votes; cheapest fuel stations (DGEG); active wildfires (Fogos.pt); Lisbon-area buses in real time (Carris Metropolitana); national health service data (SNS); and the national open data portal (dados.gov.pt). Plus 5 ready-made prompts.
+
+```bash
+claude mcp add dadospt -- uvx --from git+https://github.com/Celsomp/dadospt-mcp dadospt-mcp
+```
+
+Tool names and answers are in European Portuguese. The code is MIT-licensed; **each data source keeps its own terms** — IPMA and Fogos.pt allow non-commercial use only. See [FONTES.md](FONTES.md) (in Portuguese).

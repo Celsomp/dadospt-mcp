@@ -8,7 +8,7 @@ import httpx
 
 from . import __version__
 
-USER_AGENT = f"dadospt-mcp/{__version__} (projeto open-source)"
+USER_AGENT = f"dadospt-mcp/{__version__} (+https://github.com/Celsomp/dadospt-mcp)"
 TIMEOUT = httpx.Timeout(15.0, connect=5.0)
 
 
