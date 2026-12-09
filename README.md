@@ -1,0 +1,88 @@
+# dadospt-mcp 🇵🇹
+
+**Servidor MCP com dados públicos de Portugal para agentes de IA.**
+
+Liga o Claude, o Cursor, o VS Code ou um agente de WhatsApp a dados reais de Portugal: valida NIF e IBAN, confirma códigos postais, calcula prazos com feriados, consulta o tempo, a Euribor e as estatísticas do INE.
+
+> Projeto independente e open-source. Sem ligação oficial ao Estado ou às entidades que publicam os dados. Ver [FONTES.md](FONTES.md) para as condições de uso de cada fonte.
+
+## Ferramentas (18)
+
+| Área | Ferramenta | Fonte |
+|---|---|---|
+| Validação | `validar_nif` · `validar_iban` · `validar_telefone` | Cálculo local |
+| Calendário | `feriados_nacionais` · `verificar_data` · `somar_dias_uteis` | Cálculo local (Código do Trabalho) |
+| Geografia | `codigo_postal` · `localizar_coordenadas` · `municipio` · `freguesia` | GeoAPI.pt |
+| Tempo | `previsao_tempo` · `avisos_meteorologicos` · `locais_ipma` | IPMA |
+| Estatística | `ine_indicador` · `ine_metadados` | INE |
+| Financeiro | `euribor` · `validar_iva_europeu` | BCE · VIES |
+| Dados abertos | `pesquisar_dados_abertos` | dados.gov.pt |
+
+Nenhuma ferramenta precisa de chave de API.
+
+## Instalar
+
+```bash
+# com uv (recomendado)
+uvx --from git+https://github.com/<o-teu-utilizador>/dadospt-mcp dadospt-mcp
+
+# ou com pip
+pip install git+https://github.com/<o-teu-utilizador>/dadospt-mcp
+```
+
+### Claude Code
+
+```bash
+claude mcp add dadospt -- uvx --from git+https://github.com/<o-teu-utilizador>/dadospt-mcp dadospt-mcp
+```
+
+### Claude Desktop / Cursor
+
+```json
+{
+  "mcpServers": {
+    "dadospt": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/<o-teu-utilizador>/dadospt-mcp", "dadospt-mcp"]
+    }
+  }
+}
+```
+
+## Alojar num servidor (Easypanel, Docker)
+
+O servidor também funciona por HTTP (streamable-http), para ligares agentes remotos sem instalar nada:
+
+```bash
+docker build -t dadospt-mcp .
+docker run -p 8000:8000 dadospt-mcp
+# endpoint: http://localhost:8000/mcp
+```
+
+No **Easypanel**: cria uma App a partir do repositório Git, usa o `Dockerfile` e expõe a porta `8000`. O endpoint fica em `https://<o-teu-dominio>/mcp`.
+
+> ⚠️ Nesta versão o endpoint HTTP é público. Se o alojares, põe-no atrás de autenticação (por exemplo, Basic Auth no Easypanel) ou num domínio que não divulgues.
+
+## Exemplos de perguntas
+
+- "O NIF 509 442 013 é válido? É de empresa?"
+- "Este cliente deu o código postal 3730-901. Em que concelho fica?"
+- "Se o pedido entrar hoje, qual é a data de entrega em 5 dias úteis?"
+- "Qual foi a Euribor a 12 meses nos últimos 6 meses?"
+- "Vai chover em Aveiro este fim de semana? Há avisos?"
+- "Confirma no VIES o IVA PT500697256."
+
+## Desenvolvimento
+
+```bash
+pip install -e ".[dev]"
+pytest              # testes sem rede
+pytest -m rede      # testes com pedidos reais às APIs
+dadospt-mcp --http  # servir por HTTP na porta 8000
+```
+
+## Licença
+
+Código: MIT © Celso Pereira. Os dados pertencem às respetivas fontes e seguem as licenças delas (ver [FONTES.md](FONTES.md)).
+
+Inspirado no [mcp-brasil](https://github.com/Mcp-Brasil/mcp-brasil).

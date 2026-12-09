@@ -1,0 +1,44 @@
+"""Testes com pedidos reais às APIs. Correr com:  pytest -m rede"""
+
+import pytest
+
+from dadospt_mcp import fontes
+
+pytestmark = pytest.mark.rede
+
+
+async def test_codigo_postal():
+    r = await fontes.geo_codigo_postal("1000-001")
+    assert r
+
+
+async def test_coordenadas():
+    r = await fontes.geo_coordenadas(38.7223, -9.1393)
+    assert r
+
+
+async def test_ipma_previsao():
+    r = await fontes.ipma_previsao("Lisboa")
+    assert r["dias"]
+
+
+async def test_ipma_avisos():
+    assert isinstance(await fontes.ipma_avisos(), list)
+
+
+async def test_ine():
+    assert await fontes.ine_indicador("0008273")
+
+
+async def test_euribor():
+    r = await fontes.euribor("12m", 3)
+    assert r["valores"]
+
+
+async def test_vies():
+    r = await fontes.vies("PT", "500697256")
+    assert r["valido"] is not None
+
+
+async def test_dados_gov():
+    assert isinstance(await fontes.dados_gov_pesquisar("ambiente", 3), list)
