@@ -6,6 +6,7 @@
 [![PyPI](https://img.shields.io/pypi/v/dadospt-mcp)](https://pypi.org/project/dadospt-mcp/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+[![Glama](https://glama.ai/mcp/servers/Celsomp/dadospt-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Celsomp/dadospt-mcp)
 
 **Servidor MCP com dados públicos de Portugal para agentes de IA.**
 
