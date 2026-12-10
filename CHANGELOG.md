@@ -1,5 +1,8 @@
 # Histórico de alterações
 
+## v0.4.1 — 2026-12-10
+- Publicação no PyPI e no registo oficial de servidores MCP (`io.github.Celsomp/dadospt-mcp`).
+
 ## v0.4.0 — 2026-12-09
 - IPMA: observações em tempo real (`tempo_agora`), índice UV, estado do mar, risco de incêndio por concelho e sismos.
 - BCE: câmbios de referência (`cambios`) e inflação em Portugal (`inflacao_portugal`).

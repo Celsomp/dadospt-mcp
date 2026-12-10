@@ -1,5 +1,7 @@
 # dadospt-mcp 🇵🇹
 
+<!-- mcp-name: io.github.Celsomp/dadospt-mcp -->
+
 [![testes](https://github.com/Celsomp/dadospt-mcp/actions/workflows/testes.yml/badge.svg)](https://github.com/Celsomp/dadospt-mcp/actions/workflows/testes.yml)
 [![PyPI](https://img.shields.io/pypi/v/dadospt-mcp)](https://pypi.org/project/dadospt-mcp/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
