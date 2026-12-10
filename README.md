@@ -1,6 +1,7 @@
 # dadospt-mcp 🇵🇹
 
 [![testes](https://github.com/Celsomp/dadospt-mcp/actions/workflows/testes.yml/badge.svg)](https://github.com/Celsomp/dadospt-mcp/actions/workflows/testes.yml)
+[![PyPI](https://img.shields.io/pypi/v/dadospt-mcp)](https://pypi.org/project/dadospt-mcp/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
@@ -47,16 +48,16 @@ Nenhuma ferramenta precisa de chave de API. Opcional: `FOGOS_API_KEY` (chave gra
 
 ```bash
 # com uv (recomendado)
-uvx --from git+https://github.com/Celsomp/dadospt-mcp dadospt-mcp
+uvx dadospt-mcp
 
 # ou com pip
-pip install git+https://github.com/Celsomp/dadospt-mcp
+pip install dadospt-mcp
 ```
 
 ### Claude Code
 
 ```bash
-claude mcp add dadospt -- uvx --from git+https://github.com/Celsomp/dadospt-mcp dadospt-mcp
+claude mcp add dadospt -- uvx dadospt-mcp
 ```
 
 ### Claude Desktop / Cursor
@@ -66,7 +67,7 @@ claude mcp add dadospt -- uvx --from git+https://github.com/Celsomp/dadospt-mcp 
   "mcpServers": {
     "dadospt": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/Celsomp/dadospt-mcp", "dadospt-mcp"]
+      "args": ["dadospt-mcp"]
     }
   }
 }
@@ -131,7 +132,7 @@ Inspirado no [mcp-brasil](https://github.com/Mcp-Brasil/mcp-brasil).
 **44 tools** covering: Portuguese tax ID (NIF), IBAN and phone validation; national holidays and business-day calculations; postal codes, addresses and municipalities (GeoAPI.pt); weather, warnings, UV, sea state, wildfire risk and earthquakes (IPMA); statistics (INE, Eurostat); Euribor, exchange rates and inflation (ECB); bank interest rates (Banco de Portugal); EU VAT validation (VIES); Parliament members, bills and votes; cheapest fuel stations (DGEG); active wildfires (Fogos.pt); Lisbon-area buses in real time (Carris Metropolitana); national health service data (SNS); and the national open data portal (dados.gov.pt). Plus 5 ready-made prompts.
 
 ```bash
-claude mcp add dadospt -- uvx --from git+https://github.com/Celsomp/dadospt-mcp dadospt-mcp
+claude mcp add dadospt -- uvx dadospt-mcp
 ```
 
 Tool names and answers are in European Portuguese. The code is MIT-licensed; **each data source keeps its own terms** — IPMA and Fogos.pt allow non-commercial use only. See [FONTES.md](FONTES.md) (in Portuguese).
